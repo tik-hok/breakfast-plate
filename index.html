@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>每日早餐餐盤</title>
+<meta name="claude:search" content="給台灣國小學童與家人的每日早餐規劃表，四週 28 種台式與西式早餐輪替，以小朋友喜歡為優先，附低年級與高年級份量參考。每天以兒童分格餐盤圖呈現主食、蛋白質、蔬果與飲品，可替換菜色、讓孩子評分、產生本週採買清單。類似早餐菜單、營養餐盤、親子早餐日曆。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;700;900&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday, cheerful family kitchen
+   IDEA a kid's divided breakfast plate, one per day, on a fridge week strip
+   PICTURE today's compartment plate with each food in its own well, plus a milk cup
+   COLOUR white, egg-yolk yellow band, tomato red accent, leaf green for fruit & veg
+   TYPE Noto Sans TC 900 titles + 400 text
+   LAYOUT laptop: week strip, then plate left + day card right; phone: strip, plate, card */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#17130e);--ink:light-dark(#2a2118,#f6eedf);--soft:light-dark(#7a6a58,#bfae96);--yolk:light-dark(#ffc83d,#e0a81e);--band:light-dark(#fff1c7,#2a2112);--tom:light-dark(#e5482f,#ff6e55);--leaf:light-dark(#3f9b4a,#5cc46a);--grain:light-dark(#f3c98b,#8a6430);--prot:light-dark(#f6a58f,#9a4a3a);--veg:light-dark(#a9dc8f,#3d7a3a);--milk:light-dark(#cfe6fb,#33536e);--plate:light-dark(#fbfbf8,#2a251e);--rim:light-dark(#e7e0d3,#4a4134);--line:light-dark(#eadfcd,#3a3125)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.6 "Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif;overflow-x:clip}
+.band{padding-block:clamp(22px,3.5vw,48px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+.in{max-width:1180px;margin:0 auto}
+h1{font-weight:900;font-size:clamp(30px,5vw,46px);line-height:1.08;letter-spacing:-.02em;margin:0;text-wrap:balance}
+h2{font-weight:900;font-size:24px;line-height:1.2;margin:0 0 14px}
+.top{background:var(--yolk);color:#2a2118;padding-bottom:18px}
+.top p{margin:6px 0 0;max-width:60ch}
+.wk{display:flex;align-items:center;gap:8px;margin-top:18px}
+.days{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px;flex:1}
+.day{border:0;border-radius:14px;background:#fff8e6;color:#2a2118;font:inherit;padding:8px 2px;cursor:pointer;min-height:58px;line-height:1.25}
+.day b{display:block;font-size:17px}
+.day small{font-size:13px}
+.day.on{background:#2a2118;color:#fff}
+.day.today small{font-weight:700;color:var(--tom)}
+.day.on.today small{color:#ffd6cc}
+.day:focus-visible,button:focus-visible{outline:3px solid var(--tom);outline-offset:2px}
+.nav{border:0;background:#2a2118;color:#fff;border-radius:50%;width:44px;height:44px;font-size:20px;cursor:pointer;flex:none}
+.main{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:clamp(18px,3vw,40px);align-items:start}
+.plate svg{width:100%;height:auto;display:block}
+.plate svg text{font-family:inherit}
+.card{border:1px solid var(--line);border-radius:20px;padding:20px}
+.when{color:var(--soft);font-size:15px;margin:0}
+.name{font-size:clamp(28px,4vw,38px);font-weight:900;line-height:1.1;margin:4px 0 6px}
+.hook{margin:0 0 14px}
+.facts{display:grid;grid-template-columns:auto 1fr;gap:6px 14px;margin:0 0 16px}
+.facts dt{color:var(--soft);white-space:nowrap}
+.facts dd{margin:0}
+.job{background:var(--band);border-radius:14px;padding:12px 14px;margin-bottom:16px}
+.job b{color:var(--tom)}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.btn{border:1.5px solid var(--ink);background:transparent;color:var(--ink);font:inherit;font-size:16px;border-radius:999px;padding:8px 16px;min-height:44px;cursor:pointer}
+.btn.pri{background:var(--tom);border-color:var(--tom);color:#fff}
+.rate .btn[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.tag{display:inline-block;font-size:14px;font-weight:700;border-radius:999px;padding:3px 12px;background:var(--band);white-space:nowrap}
+.tag.go{background:var(--leaf);color:#fff}
+.note{font-size:14px;color:var(--soft);margin:10px 0 0}
+.two{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:clamp(18px,3vw,40px)}
+table{border-collapse:collapse;width:100%}
+th,td{text-align:left;padding:9px 8px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:14px;color:var(--soft);font-weight:700}
+td.d{white-space:nowrap;font-weight:700}
+tr.cur td{background:var(--band)}
+.star{color:var(--tom);font-weight:700;white-space:nowrap}
+.shop{columns:2;gap:20px;padding-left:20px;margin:0 0 12px}
+.shop li{break-inside:avoid}
+.tips{background:var(--band)}
+.tg{display:grid;grid-template-columns:repeat(auto-fit,minmax(15em,1fr));gap:16px}
+.tg div{background:var(--bg);border-radius:16px;padding:16px}
+.tg h3{margin:0 0 6px;font-size:18px}
+.tg p{margin:0}
+.dot{display:inline-block;width:12px;height:12px;border-radius:50%;margin-right:6px;vertical-align:middle}
+.toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 18px;border-radius:999px;opacity:0;transition:opacity .25s;pointer-events:none}
+.toast.show{opacity:1}
+.pop{animation:pop .35s ease-out}
+@keyframes pop{from{transform:scale(.94);opacity:.4}to{transform:none;opacity:1}}
+@media(prefers-reduced-motion:reduce){.pop{animation:none}.toast{transition:none}}
+@media(max-width:820px){.main,.two{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){.day b{font-size:15px}.day small{font-size:12px}.nav{width:36px;height:36px;font-size:16px}.shop{columns:1}table{font-size:14px}.stack thead{display:none}.stack tr{display:grid;padding-block:8px;border-bottom:1px solid var(--line)}.stack td{border:0;padding:2px 0}}
+</style>
+</head>
+<body>
+<header class="band top"><div class="in">
+  <h1>每日早餐餐盤</h1>
+  <p>給國小學童的四週 28 種台灣早餐：上學日 15 分鐘內上桌，週末再做鬆餅、鹹粥。每天一格主食、一格蛋白質、一格蔬果，再配一杯飲品；孩子吃完打分數，喜歡的會更常出現。</p>
+  <div class="wk">
+    <button class="nav" id="prev" aria-label="上一週">‹</button>
+    <div class="days" id="days"></div>
+    <button class="nav" id="next" aria-label="下一週">›</button>
+  </div>
+</div></header>
+
+<main class="band"><div class="in main">
+  <div class="plate" id="plate"></div>
+  <div class="card" id="card"></div>
+</div></main>
+
+<section class="band" style="padding-top:0"><div class="in two">
+  <div>
+    <h2 id="wkTitle">這一週吃什麼</h2>
+    <div class="scroll"><table class="stack"><thead><tr><th>日期</th><th>早餐</th><th>內容</th><th>孩子評分</th></tr></thead><tbody id="wkBody"></tbody></table></div>
+  </div>
+  <div>
+    <h2>本週採買清單</h2>
+    <ul class="shop" id="shop"></ul>
+    <button class="btn" id="copy">複製清單</button>
+  </div>
+</div></section>
+
+<section class="band"><div class="in two">
+  <div>
+    <h2>國小生早餐份量參考</h2>
+    <div class="scroll"><table>
+      <thead><tr><th>這一格</th><th>低年級（1–3 年級）</th><th>高年級（4–6 年級）</th></tr></thead>
+      <tbody>
+        <tr><td class="d">主食</td><td>吐司 1–1.5 片，或飯約半碗</td><td>吐司 2 片，或飯約 2/3 到 1 碗</td></tr>
+        <tr><td class="d">蛋白質</td><td>蛋 1 顆，或豆干 1 塊</td><td>蛋 1 顆，再加豆干或肉片 1 小份</td></tr>
+        <tr><td class="d">蔬果</td><td>水果約孩子一個拳頭</td><td>水果一個拳頭，加一些蔬菜</td></tr>
+        <tr><td class="d">飲品</td><td>鮮奶或無糖豆漿 1 杯（約 240 毫升）</td><td>同左，一杯 240 毫升</td></tr>
+      </tbody>
+    </table></div>
+    <p class="note">依衛福部國健署「每日飲食指南」概念整理的大約份量，學童每天建議約 1.5 杯乳品，早餐先喝一杯最容易達成。食量因人而異，吃到不餓就好，不必勉強吃完。</p>
+  </div>
+  <div>
+    <h2>外食早餐店這樣點</h2>
+    <ul class="shop" style="columns:1">
+      <li>選蛋餅、饅頭夾蛋、飯糰、蛋堡，少選薯餅、雞塊、熱狗等炸物與加工肉</li>
+      <li>飲料選無糖豆漿或鮮奶，少喝含糖奶茶、紅茶</li>
+      <li>醬料請店家少放，美乃滋、甜辣醬一小點就夠</li>
+      <li>再帶一份水果到學校當點心，補上蔬果這一格</li>
+    </ul>
+  </div>
+</div></section>
+
+<section class="band tips"><div class="in">
+  <h2>讓國小孩子愛吃早餐的小訣竅</h2>
+  <div class="tg">
+    <div><h3><span class="dot" style="background:var(--grain)"></span>主食選全穀</h3><p>全麥吐司、糙米、紫米、燕麥、地瓜、南瓜饅頭輪流上場，飽足感較久，上課到第三節也不容易餓。</p></div>
+    <div><h3><span class="dot" style="background:var(--prot)"></span>每天一份蛋白質</h3><p>蛋、豆漿、豆干、豆腐、魚、雞肉、起司都算。正在長高的年紀，早餐別只吃麵包。</p></div>
+    <div><h3><span class="dot" style="background:var(--veg)"></span>蔬果切成好拿的形狀</h3><p>小黃瓜條、芭樂片、番茄對半，放在餐盤邊邊，孩子順手就吃掉。當季水果最便宜也最甜。</p></div>
+    <div><h3><span class="dot" style="background:var(--milk)"></span>飲品不加糖</h3><p>鮮奶、無糖豆漿、無糖優酪乳輪替；想要甜味用香蕉或水果自然的甜就好。</p></div>
+    <div><h3>讓孩子自己動手</h3><p>國小生已經會用烤麵包機、打蛋、用餐刀切軟的食物。每天卡片上的「小幫手任務」就是一件他做得到的事，用火和刀子請大人在旁邊。</p></div>
+    <div><h3>上學日前一晚先準備</h3><p>飯糰、燕麥杯、水煮蛋、切好的水果前一晚做好，早上 7 點坐下來吃 15 分鐘。真的來不及，就選標有「可帶著走」的。</p></div>
+  </div>
+  <p class="note">菜單為一般國小學童與家人的參考搭配，請依孩子的過敏、體型與醫囑調整。</p>
+</div></section>
+
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+{
+const M=[
+["小熊吐司","香蕉片當耳朵、葡萄乾當眼睛，一隻熊對你笑","全麥吐司","炒蛋","香蕉、蘋果","鮮奶",8,"自己用烤麵包機烤吐司，再擺出熊臉",0],
+["地瓜寶藏","剝開烤地瓜，像挖到金色寶藏","烤地瓜","茶葉蛋","小黃瓜條","無糖優酪乳",5,"前一晚幫忙洗地瓜，早上自己剝蛋殼",1],
+["彩虹蛋餅","蛋餅裡藏著紅、黃、綠三種顏色","蛋餅皮","玉米紅蘿蔔蛋","芭樂","無糖豆漿",10,"自己打蛋，撒進玉米和紅蘿蔔絲",1],
+["紫米飯糰","像早餐店的飯糰，自己包最好吃","紫米糙米飯","蛋、豆干丁","小黃瓜絲","無糖豆漿",10,"用保鮮膜自己捏一個飯糰",1],
+["早餐店蛋堡","在家做的早餐店蛋堡，少油少醬","全麥漢堡包","荷包蛋、起司","生菜、番茄","鮮奶",10,"把生菜、番茄、蛋一層層疊好",1],
+["香蕉鬆餅塔","疊成三層塔，淋一點優格當雪","燕麥香蕉鬆餅","無糖優格","草莓、奇異果","無糖豆漿",25,"用叉子把香蕉壓成泥，攪拌麵糊",0],
+["台式鹹粥","週末慢慢喝的暖呼呼鹹粥","白米加糙米粥","雞肉絲、豆腐","高麗菜、香菇","溫開水",25,"用餐刀把豆腐切成小方塊",0],
+["花生吐司捲","把吐司壓扁捲起來，切成小輪子","全麥吐司","無糖花生醬、蛋","香蕉","鮮奶",8,"用杯子把吐司壓扁，抹醬再捲",1],
+["饅頭夾蛋","軟軟的饅頭夾一片厚蛋","全麥饅頭","厚煎蛋","芭樂","無糖豆漿",8,"自己把饅頭剖開，夾進蛋",1],
+["燕麥優格杯","前一晚做好，早上像打開禮物","隔夜燕麥","無糖優格","香蕉、蘋果丁","鮮奶",3,"前一晚把材料一層層倒進杯子",1],
+["玉米濃湯麵包","沾湯的麵包最好吃","全麥麵包","雞蛋、玉米濃湯","花椰菜","溫開水",12,"把花椰菜分成一朵朵小樹",0],
+["台式三明治","早餐店那種三角形三明治","全麥吐司","蛋、雞胸肉片","小黃瓜、番茄","鮮奶",10,"自己把三明治疊好，對角切開",1],
+["法式吐司","週末限定的香香煎吐司","少糖法式吐司","雞蛋、鮮奶","草莓","無糖豆漿",20,"把吐司泡進蛋液，自己翻面",0],
+["蔥抓餅加蛋","酥酥的蔥抓餅，在家煎少油版","蔥抓餅","蛋","番茄、芭樂","無糖豆漿",15,"在大人旁邊把蛋打在餅上",0],
+["蛋蛋小兵","吐司條是小兵，去沾半熟蛋","全麥吐司條","水煮蛋","小番茄、芭樂","鮮奶",8,"用餐刀把吐司切成長長的小兵",0],
+["南瓜饅頭","金黃色的南瓜饅頭配滷蛋","南瓜饅頭","滷蛋、豆干","小黃瓜","無糖豆漿",5,"自己倒豆漿，倒到杯子的線",1],
+["水果捲餅","把水果捲起來像壽司","全麥捲餅","無糖優格、起司","香蕉、草莓","鮮奶",8,"自己把餅皮捲緊再切段",1],
+["照燒雞肉飯糰","照燒雞肉藏在飯糰裡","糙米飯","照燒雞肉丁","海苔、玉米粒","味噌湯",10,"前一晚一起捏飯糰，用海苔包好",1],
+["蛋炒飯","用前一晚的飯，粒粒分明","隔夜飯","蛋、蝦仁","青豆、紅蘿蔔丁","溫開水",12,"把青豆和紅蘿蔔丁倒進碗",0],
+["蘿蔔糕早餐","外酥內軟的煎蘿蔔糕","蘿蔔糕","荷包蛋","燙青菜","無糖豆漿",20,"幫荷包蛋淋一點醬油膏",0],
+["小披薩吐司","自己決定披薩上放什麼","全麥吐司","起司、雞肉片","番茄、甜椒","鮮奶",15,"自己在吐司上擺配料，放進烤箱",0],
+["香蕉燕麥粥","香蕉讓粥自然變甜","燕麥粥","鮮奶、堅果碎","香蕉","溫開水",8,"用餐刀把香蕉切成圓片",0],
+["起司蛋餅捲","牽絲的起司蛋餅","蛋餅皮","蛋、起司","玉米粒、番茄","無糖豆漿",10,"把起司片放上蛋餅，自己捲",1],
+["地瓜饅頭夾肉","饅頭夾自己煎的豬肉片","地瓜饅頭","豬肉片","生菜","鮮奶",12,"把生菜鋪在饅頭上夾好",1],
+["地瓜稀飯","像阿嬤家的清粥小菜","地瓜稀飯","蔥花蛋、豆腐","燙地瓜葉","溫開水",12,"打蛋，加蔥花攪一攪",0],
+["酪梨蛋吐司","綠色抹醬加上太陽蛋","全麥吐司","荷包蛋","酪梨、小番茄","鮮奶",10,"用叉子把酪梨壓成泥抹上",0],
+["鬆餅動物園","用鬆餅擺出小動物","全麥鬆餅","雞蛋、優格","奇異果、香蕉、葡萄","無糖豆漿",25,"用水果擺出動物的臉",0],
+["雞湯麵線","週日早上的一小碗暖湯","麵線（少鹽）","雞肉、蛋","小白菜","雞湯",20,"把小白菜撕成小片",0]
+];
+const WD=["日","一","二","三","四","五","六"];
+const DAY=864e5;
+const base=new Date(2026,0,5);
+let store={};
+try{store=JSON.parse(localStorage.getItem("bf")||"{}")}catch(e){}
+store.r=store.r||{};store.s=store.s||{};
+const save=()=>{try{localStorage.setItem("bf",JSON.stringify(store))}catch(e){}};
+const key=d=>d.getFullYear()+"-"+(d.getMonth()+1)+"-"+d.getDate();
+const today=new Date();today.setHours(0,0,0,0);
+const mon=d=>{const x=new Date(d);x.setDate(x.getDate()-((x.getDay()+6)%7));return x};
+let wkStart=mon(today),sel=new Date(today);
+const idxOf=d=>{const k=key(d);if(k in store.s)return store.s[k];const n=Math.round((d-base)/DAY);return((n%28)+28)%28};
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const dates=()=>Array.from({length:7},(_,i)=>{const d=new Date(wkStart);d.setDate(d.getDate()+i);return d});
+const md=d=>(d.getMonth()+1)+"/"+d.getDate();
+const rateTxt={3:"★★★ 好愛",2:"★★ 還可以",1:"★ 不太愛"};
+
+const wrap=(t,n)=>t.split("|").flatMap(p=>wrap1(p,n));const wrap1=(t,n)=>{const out=[];let s=t;while(s.length>n){let cut=s.lastIndexOf("、",n);cut=cut>1?cut+1:n;out.push(s.slice(0,cut));s=s.slice(cut)}out.push(s);return out};
+const label=(x,y,cat,txt,n,fs)=>{const ls=wrap(txt,n);const h=ls.length*fs*1.2;const y0=y-h/2+fs*.4;
+  return `<text x="${x}" y="${y0-fs*0.95}" text-anchor="middle" font-size="18" fill="var(--soft)">${cat}</text>`+ls.map((l,i)=>`<text x="${x}" y="${y0+i*fs*1.2+fs*.35}" text-anchor="middle" font-size="${fs}" font-weight="700" fill="var(--ink)">${esc(l)}</text>`).join("")};
+
+function plate(m){
+  const p=document.getElementById("plate");
+  p.innerHTML=`<svg viewBox="0 0 600 400" role="img" aria-label="今日餐盤：${esc(m[2])}、${esc(m[3])}、${esc(m[4])}、${esc(m[5])}">
+  <ellipse cx="240" cy="382" rx="220" ry="12" fill="var(--line)"/>
+  <rect x="14" y="20" width="452" height="352" rx="46" fill="var(--rim)"/>
+  <rect x="22" y="24" width="436" height="340" rx="40" fill="var(--plate)"/>
+  <rect x="40" y="42" width="256" height="188" rx="28" fill="var(--grain)"/>
+  <rect x="40" y="244" width="256" height="104" rx="26" fill="var(--prot)"/>
+  <rect x="310" y="42" width="130" height="306" rx="28" fill="var(--veg)"/>
+  <path d="M46 60 q0 -12 14 -14 h60" stroke="#fff" stroke-opacity=".45" stroke-width="6" fill="none" stroke-linecap="round"/>
+  <path d="M316 62 q0 -12 14 -14 h30" stroke="#fff" stroke-opacity=".45" stroke-width="6" fill="none" stroke-linecap="round"/>
+  ${label(168,140,"主食",m[2],7,30)}
+  ${label(168,300,"蛋白質",m[3],8,26)}
+  ${label(375,200,"蔬果",m[4],4,26)}
+  <ellipse cx="540" cy="360" rx="52" ry="9" fill="var(--line)"/>
+  <path d="M492 130 L500 352 Q540 364 580 352 L588 130 Z" fill="var(--plate)" stroke="var(--rim)" stroke-width="5"/>
+  <path d="M496 190 L501 350 Q540 361 579 350 L584 190 Q540 200 496 190 Z" fill="var(--milk)"/>
+  <ellipse cx="540" cy="130" rx="48" ry="10" fill="none" stroke="var(--rim)" stroke-width="5"/>
+  <rect x="506" y="150" width="7" height="170" rx="3" fill="#fff" opacity=".5"/>
+  ${label(540,270,"飲品",m[5].replace(/^無糖/,"無糖|"),3,24)}
+  </svg>`;
+  p.firstElementChild.classList.add("pop");
+}
+
+function card(){
+  const i=idxOf(sel),m=M[i],k=key(sel),r=store.r[i]||0;
+  const isT=+sel===+today;
+  document.getElementById("card").innerHTML=`
+  <p class="when">${md(sel)} 星期${WD[sel.getDay()]}${isT?"・今天":""}</p>
+  <div class="name">${esc(m[0])}</div>
+  <p class="hook">${esc(m[1])}</p>
+  <div class="row" style="margin:-4px 0 14px">${sel.getDay()%6?'<span class="tag">上學日快速版</span>':'<span class="tag">週末慢慢做</span>'}${m[8]?'<span class="tag go">可帶著走</span>':""}</div>
+  <dl class="facts"><dt>主食</dt><dd>${esc(m[2])}</dd><dt>蛋白質</dt><dd>${esc(m[3])}</dd><dt>蔬果</dt><dd>${esc(m[4])}</dd><dt>飲品</dt><dd>${esc(m[5])}</dd><dt>準備時間</dt><dd>約 ${m[6]} 分鐘</dd></dl>
+  <div class="job"><b>小幫手任務</b>　${esc(m[7])}</div>
+  <div class="row rate" aria-label="孩子評分">${[3,2,1].map(v=>`<button class="btn" data-r="${v}" aria-pressed="${r===v}">${rateTxt[v]}</button>`).join("")}</div>
+  <div class="row" style="margin-top:10px"><button class="btn pri" id="swap">換一道</button>${k in store.s?'<button class="btn" id="undo">換回原本</button>':""}</div>
+  <p class="note">「換一道」會優先挑孩子打三顆星的早餐，不會挑到一顆星的。</p>`;
+  plate(m);
+}
+
+function week(){
+  const ds=dates();
+  document.getElementById("days").innerHTML=ds.map((d,i)=>`<button class="day${+d===+sel?" on":""}${+d===+today?" today":""}" data-i="${i}" aria-label="${md(d)} 星期${WD[d.getDay()]}"><b>${WD[d.getDay()]}</b><small>${+d===+today?"今天":md(d)}</small></button>`).join("");
+  document.getElementById("wkTitle").textContent=`${md(ds[0])} – ${md(ds[6])} 吃什麼`;
+  document.getElementById("wkBody").innerHTML=ds.map(d=>{const i=idxOf(d),m=M[i],r=store.r[i];
+    return `<tr class="${+d===+sel?"cur":""}"><td class="d">${md(d)}（${WD[d.getDay()]}）</td><td><b>${esc(m[0])}</b>${m[8]?'<br><span class="tag go" style="margin-top:4px">可帶著走</span>':""}</td><td>${esc([m[2],m[3],m[4],m[5]].join("・"))}</td><td class="star">${r?rateTxt[r]:"—"}</td></tr>`}).join("");
+  const items=new Set();
+  ds.forEach(d=>{const m=M[idxOf(d)];[m[2],m[3],m[4],m[5]].forEach(s=>s.replace(/（.*?）/g,"").split("、").forEach(x=>{x=x.trim();if(x&&x!=="溫開水")items.add(x)}))});
+  shopList=[...items];
+  document.getElementById("shop").innerHTML=shopList.map(x=>`<li>${esc(x)}</li>`).join("");
+  card();
+}
+let shopList=[];
+
+const toast=t=>{const e=document.getElementById("toast");e.textContent=t;e.classList.add("show");clearTimeout(toast.h);toast.h=setTimeout(()=>e.classList.remove("show"),1600)};
+
+document.getElementById("days").addEventListener("click",e=>{const b=e.target.closest(".day");if(!b)return;sel=dates()[+b.dataset.i];week()});
+document.getElementById("prev").addEventListener("click",()=>{wkStart.setDate(wkStart.getDate()-7);sel=new Date(wkStart);week()});
+document.getElementById("next").addEventListener("click",()=>{wkStart.setDate(wkStart.getDate()+7);sel=new Date(wkStart);week()});
+document.getElementById("card").addEventListener("click",e=>{
+  const b=e.target.closest("button");if(!b)return;
+  const i=idxOf(sel),k=key(sel);
+  if(b.dataset.r){const v=+b.dataset.r;store.r[i]=store.r[i]===v?0:v;save();week();toast(store.r[i]?"已記下："+rateTxt[v]:"已取消評分");return}
+  if(b.id==="swap"){
+    const used=new Set(dates().map(idxOf));
+    let pool=M.map((_,j)=>j).filter(j=>!used.has(j)&&store.r[j]!==1);
+    const loved=pool.filter(j=>store.r[j]===3);
+    if(loved.length&&Math.random()<.6)pool=loved;
+    if(!pool.length)pool=M.map((_,j)=>j).filter(j=>j!==i);
+    store.s[k]=pool[Math.floor(Math.random()*pool.length)];save();week();toast("換成："+M[store.s[k]][0]);return}
+  if(b.id==="undo"){delete store.s[k];save();week();toast("已換回原本的菜單")}
+});
+document.getElementById("copy").addEventListener("click",async()=>{
+  const t="本週早餐採買清單\n"+shopList.map(x=>"・"+x).join("\n");
+  try{await navigator.clipboard.writeText(t);toast("已複製清單")}catch(e){toast("無法複製，請手動選取")}
+});
+week();
+}
+</script>
+</body>
+</html>
